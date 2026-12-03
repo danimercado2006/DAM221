@@ -1,3 +1,15 @@
+/**
+ * ============================================================================
+ * GUÍA DIDÁCTICA REACT NATIVE - PANTALLA: DASHBOARD ADMIN (TEMPOS)
+ * ============================================================================
+ * En esta pantalla aprenderás:
+ * 1. Crear cuadrículas de tarjetas (Grid layout con flexWrap y porcentajes de ancho).
+ * 2. Maquetar métricas clave (KPIs) con insignias de incremento porcentual (+12%).
+ * 3. Construir gráficos de barras limpios utilizando vistas nativas (View con porcentajes de altura).
+ * 4. Diseñar gráficos de dona y leyendas informativas con componentes 100% nativos.
+ * 5. Barra de navegación administrativa inferior con 5 destinos.
+ */
+
 import React from 'react';
 import {
   SafeAreaView,
@@ -7,9 +19,12 @@ import {
   Image,
   TouchableOpacity,
   StyleSheet,
+  Platform,
+  StatusBar,
 } from 'react-native';
 
 const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard' }) => {
+  // Datos de las barras de intercambios mensuales
   const monthlyData = [
     { month: 'Ene', value: 14, heightPct: '44%' },
     { month: 'Feb', value: 18, heightPct: '56%' },
@@ -19,6 +34,7 @@ const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard' }) => {
     { month: 'Jun', value: 32, heightPct: '100%' },
   ];
 
+  // Datos para la distribución de categorías
   const categoriesData = [
     { name: 'Idiomas', percent: '25%', color: '#06B6D4' },
     { name: 'Programación', percent: '20%', color: '#3B82F6' },
@@ -29,34 +45,41 @@ const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard' }) => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <StatusBar
+        barStyle="dark-content"
+        backgroundColor="transparent"
+        translucent={true}
+      />
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* 1. CABECERA: Logo oficial centrado y avatar admin */}
+        {/* 1. CABECERA: Logotipo centrado y perfil de administrador */}
         <View style={styles.header}>
           <View style={styles.headerSpacer} />
 
           <Image
-            source={require('../../assets/tempos_header_logo.png')}
+            source={require('../assets/tempos_header_logo.png')}
             style={styles.headerLogo}
             resizeMode="contain"
           />
 
+          {/* Botón de perfil del administrador */}
           <TouchableOpacity style={styles.adminAvatarButton} activeOpacity={0.8}>
             <Text style={styles.adminAvatarIcon}>👤</Text>
           </TouchableOpacity>
         </View>
 
-        {/* 2. TÍTULOS */}
+        {/* 2. TÍTULOS DEL DASHBOARD */}
         <View style={styles.titleSection}>
           <Text style={styles.mainTitle}>Dashboard</Text>
           <Text style={styles.subtitle}>Resumen general del sistema</Text>
         </View>
 
-        {/* 3. MÉTRICAS (KPIs en 2x2) */}
+        {/* 3. TARJETAS DE MÉTRICAS (KPIs en cuadrícula 2x2) */}
         <View style={styles.statsGrid}>
+          {/* KPI 1: Usuarios registrados */}
           <View style={styles.statCard}>
             <View style={styles.statCardTop}>
               <Text style={styles.statCardTitle}>Usuarios{'\n'}registrados</Text>
@@ -72,6 +95,7 @@ const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard' }) => {
             </View>
           </View>
 
+          {/* KPI 2: Servicios publicados */}
           <View style={styles.statCard}>
             <View style={styles.statCardTop}>
               <Text style={styles.statCardTitle}>Servicios{'\n'}publicados</Text>
@@ -87,6 +111,7 @@ const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard' }) => {
             </View>
           </View>
 
+          {/* KPI 3: Intercambios realizados */}
           <View style={styles.statCard}>
             <View style={styles.statCardTop}>
               <Text style={styles.statCardTitle}>Intercambios{'\n'}realizados</Text>
@@ -102,6 +127,7 @@ const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard' }) => {
             </View>
           </View>
 
+          {/* KPI 4: Reportes generados */}
           <View style={styles.statCard}>
             <View style={styles.statCardTop}>
               <Text style={styles.statCardTitle}>Reportes{'\n'}generados</Text>
@@ -118,11 +144,12 @@ const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard' }) => {
           </View>
         </View>
 
-        {/* 4. GRÁFICO DE BARRAS NATIVO */}
+        {/* 4. GRÁFICO DE BARRAS: Intercambios por mes */}
         <View style={styles.chartCard}>
           <Text style={styles.chartTitle}>Intercambios por mes</Text>
 
           <View style={styles.barChartContainer}>
+            {/* Eje Y con líneas de referencia */}
             <View style={styles.yAxisLabels}>
               <Text style={styles.axisText}>30</Text>
               <Text style={styles.axisText}>20</Text>
@@ -130,17 +157,24 @@ const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard' }) => {
               <Text style={styles.axisText}>0</Text>
             </View>
 
+            {/* Área de barras con líneas de guía */}
             <View style={styles.barsArea}>
               <View style={[styles.gridLine, { top: '0%' }]} />
               <View style={[styles.gridLine, { top: '33%' }]} />
               <View style={[styles.gridLine, { top: '66%' }]} />
               <View style={[styles.gridLine, { bottom: 0 }]} />
 
+              {/* Columnas de cada mes */}
               <View style={styles.barsColumnsRow}>
                 {monthlyData.map((item, index) => (
                   <View key={index} style={styles.barColumn}>
                     <View style={styles.barTrack}>
-                      <View style={[styles.barFill, { height: item.heightPct }]} />
+                      <View
+                        style={[
+                          styles.barFill,
+                          { height: item.heightPct },
+                        ]}
+                      />
                     </View>
                     <Text style={styles.monthLabel}>{item.month}</Text>
                   </View>
@@ -150,22 +184,25 @@ const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard' }) => {
           </View>
         </View>
 
-        {/* 5. GRÁFICO DE DONA */}
+        {/* 5. GRÁFICO CIRCULAR: Servicios por categoría */}
         <View style={styles.chartCard}>
           <Text style={styles.chartTitle}>Servicios por categoría</Text>
 
           <View style={styles.donutRow}>
+            {/* Representación nativa del gráfico de dona con capas */}
             <View style={styles.donutGraphicContainer}>
               <View style={styles.donutOuterRing}>
-                <View style={[styles.donutSector, { borderColor: '#06B6D4' }]} />
+                <View style={[styles.donutSector, { borderColor: '#06B6D4', borderTopColor: '#06B6D4' }]} />
                 <View style={[styles.donutSector, { borderColor: '#3B82F6', transform: [{ rotate: '70deg' }] }]} />
                 <View style={[styles.donutSector, { borderColor: '#EC4899', transform: [{ rotate: '140deg' }] }]} />
                 <View style={[styles.donutSector, { borderColor: '#F97316', transform: [{ rotate: '210deg' }] }]} />
                 <View style={[styles.donutSector, { borderColor: '#EAB308', transform: [{ rotate: '280deg' }] }]} />
+                {/* Agujero central para crear el efecto dona */}
                 <View style={styles.donutHole} />
               </View>
             </View>
 
+            {/* Leyenda con nombres y porcentajes */}
             <View style={styles.legendContainer}>
               {categoriesData.map((cat, idx) => (
                 <View key={idx} style={styles.legendRow}>
@@ -179,29 +216,49 @@ const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard' }) => {
         </View>
       </ScrollView>
 
-      {/* 6. BARRA ADMIN INFERIOR */}
+      {/* 6. BARRA DE NAVEGACIÓN INFERIOR (5 Pestañas Administrador) */}
       <View style={styles.bottomNav}>
-        <TouchableOpacity style={styles.tabItem} onPress={() => onTabPress && onTabPress('Dashboard')}>
+        {/* Pestaña: Dashboard */}
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => onTabPress && onTabPress('Dashboard')}
+        >
           <Text style={[styles.tabIcon, styles.tabIconActive]}>🏠</Text>
           <Text style={[styles.tabLabel, styles.tabLabelActive]}>Dashboard</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem} onPress={() => onTabPress && onTabPress('Usuarios')}>
+        {/* Pestaña: Usuarios */}
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => onTabPress && onTabPress('Usuarios')}
+        >
           <Text style={styles.tabIcon}>👥</Text>
           <Text style={styles.tabLabel}>Usuarios</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem} onPress={() => onTabPress && onTabPress('Servicios')}>
+        {/* Pestaña: Cat. y servicios */}
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => onTabPress && onTabPress('Servicios')}
+        >
           <Text style={styles.tabIcon}>⊞</Text>
           <Text style={styles.tabLabel}>Cat. y servicios</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem} onPress={() => onTabPress && onTabPress('Intercambios')}>
+        {/* Pestaña: Intercambios */}
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => onTabPress && onTabPress('Intercambios')}
+        >
           <Text style={styles.tabIcon}>⇄</Text>
           <Text style={styles.tabLabel}>Intercambios</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem} onPress={() => onTabPress && onTabPress('Reportes')}>
+        {/* Pestaña: Reportes */}
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => onTabPress && onTabPress('Reportes')}
+        >
           <Text style={styles.tabIcon}>📊</Text>
           <Text style={styles.tabLabel}>Reportes</Text>
         </TouchableOpacity>
@@ -212,25 +269,34 @@ const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard' }) => {
 
 export default AdminDashboardScreen;
 
+// ============================================================================
+// HOJA DE ESTILOS (StyleSheet.create)
+// ============================================================================
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F8FAFC', // Fondo neutro gris perla suave
+    // IMPORTANTE: En Android SafeAreaView no añade padding superior automático.
+    // Usamos StatusBar.currentHeight para evitar que choque con el reloj y la batería.
+    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 28) + 12 : 12,
   },
   scrollView: {
     flex: 1,
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingTop: 12,
+    paddingTop: 8,
     paddingBottom: 24,
   },
+
+  // Cabecera superior
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    height: 44,
-    marginBottom: 16,
+    height: 48,
+    marginTop: 4,
+    marginBottom: 20,
   },
   headerSpacer: {
     width: 36,
@@ -251,6 +317,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#FFFFFF',
   },
+
+  // Títulos
   titleSection: {
     marginBottom: 18,
   },
@@ -264,6 +332,8 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#64748B',
   },
+
+  // Cuadrícula de KPIs (2 columnas)
   statsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -323,8 +393,10 @@ const styles = StyleSheet.create({
   trendText: {
     fontSize: 10,
     fontWeight: '700',
-    color: '#059669',
+    color: '#059669', // Verde positivo
   },
+
+  // Tarjeta contenedora de gráficos
   chartCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 20,
@@ -342,6 +414,8 @@ const styles = StyleSheet.create({
     color: '#1E293B',
     marginBottom: 16,
   },
+
+  // Estructura del gráfico de barras
   barChartContainer: {
     flexDirection: 'row',
     height: 140,
@@ -392,7 +466,7 @@ const styles = StyleSheet.create({
   },
   barFill: {
     width: '100%',
-    backgroundColor: '#0284C7',
+    backgroundColor: '#0284C7', // Azul cyan de Tempos
     borderRadius: 4,
   },
   monthLabel: {
@@ -402,6 +476,8 @@ const styles = StyleSheet.create({
     color: '#64748B',
     fontWeight: '500',
   },
+
+  // Gráfico de Dona y leyenda
   donutRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -462,6 +538,8 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#64748B',
   },
+
+  // Barra de navegación inferior
   bottomNav: {
     flexDirection: 'row',
     height: 62,

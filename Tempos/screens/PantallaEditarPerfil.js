@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * GUÍA DIDÁCTICA REACT NATIVE - PANTALLA: EDITAR PERFIL (TEMPOS)
+ * ============================================================================
+ * En esta pantalla aprenderás:
+ * 1. Diseñar un componente de Avatar con insignia flotante (botón de cámara con position: 'absolute').
+ * 2. Posicionamiento absoluto y relativo en React Native.
+ * 3. Maquetar un formulario de datos de perfil con inputs limpios y accesibles.
+ * 4. Actualizar el estado con el botón de guardar cambios.
+ */
+
 import React, { useState } from 'react';
 import {
   SafeAreaView,
@@ -8,10 +19,13 @@ import {
   ScrollView,
   Image,
   StyleSheet,
+  Platform,
+  StatusBar,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
 const EditProfileScreen = ({ onNavigateBack, onTabPress, onSaveProfile }) => {
+  // Estados para cada dato del usuario
   const [name, setName] = useState('Daniela Ramírez Mercado');
   const [email, setEmail] = useState('daniela@correo.com');
   const [phone, setPhone] = useState('442 123 4567');
@@ -22,12 +36,17 @@ const EditProfileScreen = ({ onNavigateBack, onTabPress, onSaveProfile }) => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <StatusBar
+        barStyle="dark-content"
+        backgroundColor="transparent"
+        translucent={true}
+      />
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* 1. CABECERA: Botón Volver + Logo Oficial Centrado + Avatar */}
+        {/* 1. CABECERA: Navegación y Mini Logo */}
         <View style={styles.header}>
           <TouchableOpacity
             style={styles.iconButton}
@@ -38,11 +57,12 @@ const EditProfileScreen = ({ onNavigateBack, onTabPress, onSaveProfile }) => {
           </TouchableOpacity>
 
           <Image
-            source={require('../../assets/tempos_header_logo.png')}
+            source={require('../assets/tempos_header_logo.png')}
             style={styles.headerLogo}
             resizeMode="contain"
           />
 
+          {/* Miniatura en cabecera */}
           <View style={styles.avatarThumbnailContainer}>
             <Image
               source={{
@@ -53,7 +73,7 @@ const EditProfileScreen = ({ onNavigateBack, onTabPress, onSaveProfile }) => {
           </View>
         </View>
 
-        {/* 2. TÍTULO */}
+        {/* 2. TÍTULO DE LA PANTALLA */}
         <View style={styles.titleSection}>
           <Text style={styles.screenTitle}>Editar perfil</Text>
           <Text style={styles.screenSubtitle}>
@@ -61,7 +81,7 @@ const EditProfileScreen = ({ onNavigateBack, onTabPress, onSaveProfile }) => {
           </Text>
         </View>
 
-        {/* 3. AVATAR CON BOTÓN DE CÁMARA */}
+        {/* 3. FOTO DE PERFIL CON BOTÓN DE CÁMARA FLOTANTE */}
         <View style={styles.avatarWrapper}>
           <View style={styles.avatarContainer}>
             <Image
@@ -70,14 +90,16 @@ const EditProfileScreen = ({ onNavigateBack, onTabPress, onSaveProfile }) => {
               }}
               style={styles.avatarImage}
             />
+            {/* Insignia de cámara superpuesta con position: 'absolute' */}
             <TouchableOpacity style={styles.cameraBadge} activeOpacity={0.85}>
               <Text style={styles.cameraIcon}>📷</Text>
             </TouchableOpacity>
           </View>
         </View>
 
-        {/* 4. FORMULARIO */}
+        {/* 4. FORMULARIO DE DATOS */}
         <View style={styles.formArea}>
+          {/* Nombre completo */}
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Nombre completo</Text>
             <View style={styles.inputBox}>
@@ -91,6 +113,7 @@ const EditProfileScreen = ({ onNavigateBack, onTabPress, onSaveProfile }) => {
             </View>
           </View>
 
+          {/* Correo electrónico */}
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Correo electrónico</Text>
             <View style={styles.inputBox}>
@@ -106,6 +129,7 @@ const EditProfileScreen = ({ onNavigateBack, onTabPress, onSaveProfile }) => {
             </View>
           </View>
 
+          {/* Teléfono */}
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Teléfono</Text>
             <View style={styles.inputBox}>
@@ -120,6 +144,7 @@ const EditProfileScreen = ({ onNavigateBack, onTabPress, onSaveProfile }) => {
             </View>
           </View>
 
+          {/* Ubicación con icono de pin */}
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Ubicación</Text>
             <View style={styles.inputBox}>
@@ -134,6 +159,7 @@ const EditProfileScreen = ({ onNavigateBack, onTabPress, onSaveProfile }) => {
             </View>
           </View>
 
+          {/* Biografía multilínea */}
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Biografía</Text>
             <View style={styles.textAreaBox}>
@@ -170,22 +196,34 @@ const EditProfileScreen = ({ onNavigateBack, onTabPress, onSaveProfile }) => {
 
       {/* 5. BARRA DE NAVEGACIÓN INFERIOR */}
       <View style={styles.bottomNav}>
-        <TouchableOpacity style={styles.tabItem} onPress={() => onTabPress && onTabPress('Inicio')}>
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => onTabPress && onTabPress('Inicio')}
+        >
           <Text style={styles.tabIcon}>🏠</Text>
           <Text style={styles.tabLabel}>Inicio</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem} onPress={() => onTabPress && onTabPress('Buscar')}>
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => onTabPress && onTabPress('Buscar')}
+        >
           <Text style={styles.tabIcon}>🔍</Text>
           <Text style={styles.tabLabel}>Buscar</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem} onPress={() => onTabPress && onTabPress('Creditos')}>
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => onTabPress && onTabPress('Creditos')}
+        >
           <Text style={[styles.tabIcon, styles.tabIconActive]}>🪙</Text>
           <Text style={[styles.tabLabel, styles.tabLabelActive]}>Créditos</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem} onPress={() => onTabPress && onTabPress('Perfil')}>
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => onTabPress && onTabPress('Perfil')}
+        >
           <Text style={styles.tabIcon}>👤</Text>
           <Text style={styles.tabLabel}>Perfil</Text>
         </TouchableOpacity>
@@ -196,21 +234,27 @@ const EditProfileScreen = ({ onNavigateBack, onTabPress, onSaveProfile }) => {
 
 export default EditProfileScreen;
 
+// ============================================================================
+// HOJA DE ESTILOS (StyleSheet.create)
+// ============================================================================
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: '#FFFFFF',
-  
+    // NOTA EDUCATIVA ANDROID: En Android, SafeAreaView no agrega margen superior por defecto.
+    // Usamos StatusBar.currentHeight para evitar colisión con reloj, batería o notch.
+    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 28) + 12 : 10,
   },
   scrollView: {
-    marginTop:20,
     flex: 1,
   },
   scrollContent: {
     paddingHorizontal: 22,
-    paddingTop: 12,
+    paddingTop: 8,
     paddingBottom: 24,
   },
+
+  // Cabecera superior
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -245,6 +289,8 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
+
+  // Título
   titleSection: {
     marginBottom: 16,
   },
@@ -258,6 +304,8 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#64748B',
   },
+
+  // Avatar principal con botón superpuesto
   avatarWrapper: {
     alignItems: 'center',
     marginVertical: 12,
@@ -297,6 +345,8 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#FFFFFF',
   },
+
+  // Formulario
   formArea: {
     width: '100%',
     marginTop: 8,
@@ -330,6 +380,8 @@ const styles = StyleSheet.create({
     color: '#0F172A',
     paddingVertical: 0,
   },
+
+  // Biografía multilínea
   textAreaBox: {
     backgroundColor: '#FFFFFF',
     borderWidth: 1.2,
@@ -344,6 +396,8 @@ const styles = StyleSheet.create({
     color: '#0F172A',
     lineHeight: 18,
   },
+
+  // Botón con degradado exacto de Figma
   buttonShadow: {
     borderRadius: 25,
     marginTop: 10,
@@ -365,6 +419,8 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#FFFFFF',
   },
+
+  // Barra de navegación inferior
   bottomNav: {
     flexDirection: 'row',
     height: 60,

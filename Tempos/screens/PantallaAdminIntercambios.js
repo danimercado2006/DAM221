@@ -1,3 +1,16 @@
+/**
+ * ============================================================================
+ * GUÍA DIDÁCTICA REACT NATIVE - PANTALLA: INTERCAMBIOS ADMIN (TEMPOS)
+ * ============================================================================
+ * En esta pantalla aprenderás:
+ * 1. Diseñar tablas de datos limpias en React Native utilizando Flexbox (porcentajes de columna).
+ * 2. Crear un selector de pestañas tipo pastilla (Segmented Control) con estado local.
+ * 3. Maquetar una barra de búsqueda con botón de filtro auxiliar (TextInput + TouchableOpacity).
+ * 4. Implementar un paginador visual con botones de avance/retroceso y página activa.
+ * 5. Barra de navegación administrativa inferior con 5 destinos (Intercambios activo).
+ * 6. Protección total contra la barra de estado y notch en Android (StatusBar.currentHeight).
+ */
+
 import React, { useState } from 'react';
 import {
   SafeAreaView,
@@ -55,7 +68,7 @@ const AdminIntercambiosScreen = ({ onTabPress, onNavigateProfile }) => {
           <View style={styles.headerSpacer} />
 
           <Image
-            source={require('../../assets/tempos_header_logo.png')}
+            source={require('../assets/tempos_header_logo.png')}
             style={styles.headerLogo}
             resizeMode="contain"
           />
@@ -271,11 +284,15 @@ const AdminIntercambiosScreen = ({ onTabPress, onNavigateProfile }) => {
 
 export default AdminIntercambiosScreen;
 
+// ============================================================================
+// HOJA DE ESTILOS (StyleSheet.create)
+// ============================================================================
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
-    // PROTECCIÓN ANDROID: Sumamos StatusBar.currentHeight para evitar colisión con reloj y batería
+    backgroundColor: '#F8FAFC', // Fondo neutro gris suave oficial de Tempos Admin
+    // PROTECCIÓN ANDROID: Sumamos StatusBar.currentHeight para evitar colisiones
+    // con el reloj, batería o cámaras frontales de Android.
     paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 28) + 14 : 12,
   },
   scrollView: {
@@ -286,6 +303,8 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     paddingBottom: 24,
   },
+
+  // Cabecera superior
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -313,6 +332,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#FFFFFF',
   },
+
+  // Título
   titleSection: {
     marginBottom: 16,
   },
@@ -322,6 +343,8 @@ const styles = StyleSheet.create({
     color: '#0F172A',
     letterSpacing: -0.3,
   },
+
+  // Selector de pestañas tipo pastilla
   segmentedContainer: {
     flexDirection: 'row',
     backgroundColor: '#FFFFFF',
@@ -339,7 +362,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   segmentTabActive: {
-    backgroundColor: '#0284C7',
+    backgroundColor: '#0284C7', // Azul corporativo Tempos
     shadowColor: '#0284C7',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
@@ -355,6 +378,8 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontWeight: '700',
   },
+
+  // Barra de búsqueda y botón de filtro
   searchRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -397,6 +422,8 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#0284C7',
   },
+
+  // Tarjeta contenedora de la tabla
   tableCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 20,
@@ -420,8 +447,10 @@ const styles = StyleSheet.create({
   columnHeader: {
     fontSize: 11.5,
     fontWeight: '700',
-    color: '#0284C7',
+    color: '#0284C7', // Azul cyan Tempos para encabezados
   },
+
+  // Distribución de anchos de columna (Flexbox proporcional)
   colId: {
     width: '9%',
   },
@@ -439,6 +468,8 @@ const styles = StyleSheet.create({
     width: '11%',
     textAlign: 'right',
   },
+
+  // Filas de datos
   tableRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -471,6 +502,8 @@ const styles = StyleSheet.create({
     color: '#0F172A',
     fontWeight: '700',
   },
+
+  // Paginación
   paginationRow: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -513,6 +546,8 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontWeight: '700',
   },
+
+  // Barra de navegación inferior
   bottomNav: {
     flexDirection: 'row',
     height: 62,

@@ -1,3 +1,14 @@
+/**
+ * ============================================================================
+ * GUÍA DIDÁCTICA REACT NATIVE - PANTALLA: AGREGAR HABILIDAD (TEMPOS)
+ * ============================================================================
+ * En esta pantalla aprenderás:
+ * 1. Diseñar formularios completos con etiquetas (Text) y campos de entrada (TextInput).
+ * 2. Crear selectores tipo desplegable (Dropdown / Picker) simulados con TouchableOpacity.
+ * 3. Configurar campos de texto multilínea (multiline={true}) para áreas de descripción.
+ * 4. Construir una barra de navegación inferior (Bottom Navigation Bar) fija con pestañas.
+ */
+
 import React, { useState } from 'react';
 import {
   SafeAreaView,
@@ -8,10 +19,13 @@ import {
   ScrollView,
   Image,
   StyleSheet,
+  Platform,
+  StatusBar,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-const AddSkillScreen = ({ onNavigateBack, onTabPress }) => {
+const AddSkillScreen = ({ onNavigateBack, onTabPress, currentTab = 'Perfil' }) => {
+  // Estados para los campos del formulario
   const [skillName, setSkillName] = useState('Inglés');
   const [category, setCategory] = useState('Idiomas');
   const [level, setLevel] = useState('Intermedio');
@@ -22,12 +36,18 @@ const AddSkillScreen = ({ onNavigateBack, onTabPress }) => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <StatusBar
+        barStyle="dark-content"
+        backgroundColor="transparent"
+        translucent={true}
+      />
+      {/* ScrollView que contiene todo el formulario desplazable */}
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* 1. CABECERA CON NAVEGACIÓN Y LOGO OFICIAL */}
+        {/* 1. CABECERA CON NAVEGACIÓN Y AVATAR */}
         <View style={styles.header}>
           <TouchableOpacity
             style={styles.iconButton}
@@ -38,11 +58,12 @@ const AddSkillScreen = ({ onNavigateBack, onTabPress }) => {
           </TouchableOpacity>
 
           <Image
-            source={require('../../assets/tempos_header_logo.png')}
+            source={require('../assets/tempos_header_logo.png')}
             style={styles.headerLogo}
             resizeMode="contain"
           />
 
+          {/* Avatar del usuario en la esquina superior derecha */}
           <View style={styles.avatarThumbnailContainer}>
             <Image
               source={{
@@ -53,7 +74,7 @@ const AddSkillScreen = ({ onNavigateBack, onTabPress }) => {
           </View>
         </View>
 
-        {/* 2. TÍTULOS */}
+        {/* 2. TÍTULOS DE LA PANTALLA */}
         <View style={styles.titleSection}>
           <Text style={styles.screenTitle}>Agregar habilidad</Text>
           <Text style={styles.screenSubtitle}>
@@ -63,6 +84,7 @@ const AddSkillScreen = ({ onNavigateBack, onTabPress }) => {
 
         {/* 3. CAMPOS DEL FORMULARIO */}
         <View style={styles.formArea}>
+          {/* Campo: Nombre de la habilidad */}
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Nombre de la habilidad</Text>
             <View style={styles.inputBox}>
@@ -77,6 +99,7 @@ const AddSkillScreen = ({ onNavigateBack, onTabPress }) => {
             </View>
           </View>
 
+          {/* Selector: Categoría */}
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Categoría</Text>
             <TouchableOpacity style={styles.selectorBox} activeOpacity={0.8}>
@@ -88,6 +111,7 @@ const AddSkillScreen = ({ onNavigateBack, onTabPress }) => {
             </TouchableOpacity>
           </View>
 
+          {/* Selector: Nivel */}
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Nivel</Text>
             <TouchableOpacity style={styles.selectorBox} activeOpacity={0.8}>
@@ -99,6 +123,7 @@ const AddSkillScreen = ({ onNavigateBack, onTabPress }) => {
             </TouchableOpacity>
           </View>
 
+          {/* Campo: Descripción (Multilínea) */}
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Descripción</Text>
             <View style={styles.textAreaBox}>
@@ -106,7 +131,7 @@ const AddSkillScreen = ({ onNavigateBack, onTabPress }) => {
                 style={styles.textAreaInput}
                 value={description}
                 onChangeText={setDescription}
-                placeholder="Escribe una breve descripción..."
+                placeholder="Escribe una breve descripción de lo que puedes enseñar..."
                 placeholderTextColor="#94A3B8"
                 multiline={true}
                 numberOfLines={4}
@@ -115,6 +140,7 @@ const AddSkillScreen = ({ onNavigateBack, onTabPress }) => {
             </View>
           </View>
 
+          {/* Campo: Etiquetas (opcional) */}
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Etiquetas (opcional)</Text>
             <View style={styles.inputBox}>
@@ -144,22 +170,38 @@ const AddSkillScreen = ({ onNavigateBack, onTabPress }) => {
 
       {/* 4. BARRA DE NAVEGACIÓN INFERIOR (Bottom Tab Bar) */}
       <View style={styles.bottomNav}>
-        <TouchableOpacity style={styles.tabItem} onPress={() => onTabPress && onTabPress('Inicio')}>
+        {/* Pestaña 1: Inicio */}
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => onTabPress && onTabPress('Inicio')}
+        >
           <Text style={styles.tabIcon}>🏠</Text>
           <Text style={styles.tabLabel}>Inicio</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem} onPress={() => onTabPress && onTabPress('Buscar')}>
+        {/* Pestaña 2: Buscar */}
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => onTabPress && onTabPress('Buscar')}
+        >
           <Text style={styles.tabIcon}>🔍</Text>
           <Text style={styles.tabLabel}>Buscar</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem} onPress={() => onTabPress && onTabPress('Creditos')}>
+        {/* Pestaña 3: Créditos */}
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => onTabPress && onTabPress('Creditos')}
+        >
           <Text style={styles.tabIcon}>🪙</Text>
           <Text style={styles.tabLabel}>Créditos</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem} onPress={() => onTabPress && onTabPress('Perfil')}>
+        {/* Pestaña 4: Perfil (Activa) */}
+        <TouchableOpacity
+          style={styles.tabItem}
+          onPress={() => onTabPress && onTabPress('Perfil')}
+        >
           <Text style={[styles.tabIcon, styles.tabIconActive]}>👤</Text>
           <Text style={[styles.tabLabel, styles.tabLabelActive]}>Perfil</Text>
         </TouchableOpacity>
@@ -170,19 +212,28 @@ const AddSkillScreen = ({ onNavigateBack, onTabPress }) => {
 
 export default AddSkillScreen;
 
+// ============================================================================
+// HOJA DE ESTILOS (StyleSheet.create)
+// ============================================================================
 const styles = StyleSheet.create({
+  // SafeAreaView evita que el notch o la barra de estado tapen el contenido
   safeArea: {
     flex: 1,
     backgroundColor: '#FFFFFF',
+    // NOTA EDUCATIVA ANDROID: En Android, SafeAreaView no agrega margen superior por defecto.
+    // Usamos StatusBar.currentHeight para evitar colisión con reloj, batería o notch.
+    paddingTop: Platform.OS === 'android' ? (StatusBar.currentHeight || 28) + 12 : 10,
   },
   scrollView: {
     flex: 1,
   },
   scrollContent: {
     paddingHorizontal: 22,
-    paddingTop: 12,
+    paddingTop: 8,
     paddingBottom: 24,
   },
+
+  // Cabecera superior
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -217,6 +268,8 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
+
+  // Títulos
   titleSection: {
     marginBottom: 20,
   },
@@ -230,6 +283,8 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: '#64748B',
   },
+
+  // Formulario y campos
   formArea: {
     width: '100%',
   },
@@ -263,6 +318,8 @@ const styles = StyleSheet.create({
     color: '#0F172A',
     paddingVertical: 0,
   },
+
+  // Selectores tipo Dropdown
   selectorBox: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -287,6 +344,8 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
     fontWeight: 'bold',
   },
+
+  // Área de texto multilínea
   textAreaBox: {
     backgroundColor: '#FFFFFF',
     borderWidth: 1.2,
@@ -301,6 +360,8 @@ const styles = StyleSheet.create({
     color: '#0F172A',
     lineHeight: 19,
   },
+
+  // Botón con degradado exacto de Figma
   buttonShadow: {
     borderRadius: 25,
     marginTop: 8,
@@ -322,6 +383,8 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#FFFFFF',
   },
+
+  // Barra de navegación inferior
   bottomNav: {
     flexDirection: 'row',
     height: 60,

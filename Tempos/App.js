@@ -1,10 +1,10 @@
-/*1. Zona de importaciones */
+
 
 import { StyleSheet, View } from 'react-native';
 import MenuScreen from './screens/MenuScreen';
 
 
-/*2. Zona de Render o Main */
+
 
 export default function App() {
   return (
@@ -15,7 +15,7 @@ export default function App() {
 }
 
 
-/*3. Zona de Estilos */
+
 
 const styles = StyleSheet.create({
   container: {
