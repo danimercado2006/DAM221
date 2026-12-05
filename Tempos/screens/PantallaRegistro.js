@@ -12,6 +12,7 @@ import {
   StatusBar,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { registrarUsuario } from '../services/usuariosService';
 
 // Lista de categorías para seleccionar intereses (según diseño exacto de Figma)
 const INTEREST_CATEGORIES = [
@@ -34,6 +35,36 @@ const RegisterScreen = ({ onNavigateLogin, onRegisterSuccess }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [selectedInterests, setSelectedInterests] = useState(['idiomas', 'programacion', 'matematicas']);
+  const [errorMensaje, setErrorMensaje] = useState('');
+  const [exitoMensaje, setExitoMensaje] = useState('');
+  const [cargando, setCargando] = useState(false);
+
+  // Registra al usuario en SQLite mediante usuariosService
+  const manejarRegistro = async () => {
+    if (cargando) {
+      return;
+    }
+
+    setErrorMensaje('');
+    setExitoMensaje('');
+    setCargando(true);
+
+    try {
+      const sesion = await registrarUsuario(fullName, email, password, confirmPassword);
+      setExitoMensaje('¡Cuenta creada correctamente! Recibiste 5 créditos iniciales.');
+
+      setTimeout(() => {
+        setCargando(false);
+        if (onRegisterSuccess) {
+          onRegisterSuccess(sesion);
+        }
+      }, 1200);
+    } catch (error) {
+      console.error('Error al registrar usuario:', error);
+      setErrorMensaje(error?.message || 'No se pudo crear la cuenta.');
+      setCargando(false);
+    }
+  };
 
   // Alternar selección de categoría (mínimo 3 sugeridas)
   const toggleInterest = (id) => {
@@ -52,6 +83,7 @@ const RegisterScreen = ({ onNavigateLogin, onRegisterSuccess }) => {
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
       >
         {/* 1. CABECERA CON BOTÓN ATRÁS Y LOGO OFICIAL */}
         <View style={styles.header}>
@@ -173,10 +205,23 @@ const RegisterScreen = ({ onNavigateLogin, onRegisterSuccess }) => {
           </View>
         </View>
 
+        {errorMensaje !== '' && (
+          <View style={styles.errorBox}>
+            <Text style={styles.errorText}>{errorMensaje}</Text>
+          </View>
+        )}
+
+        {exitoMensaje !== '' && (
+          <View style={styles.successBox}>
+            <Text style={styles.successText}>{exitoMensaje}</Text>
+          </View>
+        )}
+
         {/* 5. BOTÓN CREAR CUENTA CON DEGRADADO */}
         <TouchableOpacity
           style={styles.submitButtonContainer}
-          onPress={() => onRegisterSuccess && onRegisterSuccess()}
+          onPress={manejarRegistro}
+          disabled={cargando}
           activeOpacity={0.85}
         >
           <LinearGradient
@@ -362,5 +407,35 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     color: '#0284C7',
     fontWeight: '700',
+  },
+  errorBox: {
+    backgroundColor: '#FEF2F2',
+    borderWidth: 1,
+    borderColor: '#FECACA',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginBottom: 12,
+  },
+  errorText: {
+    color: '#DC2626',
+    fontSize: 13,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  successBox: {
+    backgroundColor: '#ECFDF5',
+    borderWidth: 1,
+    borderColor: '#A7F3D0',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginBottom: 12,
+  },
+  successText: {
+    color: '#059669',
+    fontSize: 13,
+    fontWeight: '700',
+    textAlign: 'center',
   },
 });

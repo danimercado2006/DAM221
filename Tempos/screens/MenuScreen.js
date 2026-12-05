@@ -137,9 +137,10 @@ const SCREEN_GROUPS = [
   },
 ];
 
-export default function MenuScreen() {
+export default function MenuScreen({ tablasBD = [] }) {
   const [selectedId, setSelectedId] = useState(null);
   const [query, setQuery] = useState('');
+  const [sesionActual, setSesionActual] = useState(null);
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -153,6 +154,11 @@ export default function MenuScreen() {
   }, [selectedId]);
 
   const goBack = () => setSelectedId(null);
+
+  const manejarAutenticacionExitosa = (sesion) => {
+    setSesionActual(sesion);
+    setSelectedId('home');
+  };
 
   if (selectedId) {
     const allItems = SCREEN_GROUPS.flatMap((g) => g.items);
@@ -168,6 +174,12 @@ export default function MenuScreen() {
       onNavigateBack: goBack,
       onSkip: goBack,
       onNavigateHome: goBack,
+      onNavigateLogin: () => setSelectedId('login'),
+      onNavigateRegister: () => setSelectedId('register'),
+      onNavigateForgot: () => setSelectedId('forgot'),
+      onLoginSuccess: manejarAutenticacionExitosa,
+      onRegisterSuccess: manejarAutenticacionExitosa,
+      sesionActual,
       user: MOCK_USER,
       currentUser: MOCK_ADMIN,
       admin: MOCK_ADMIN,
@@ -203,7 +215,29 @@ export default function MenuScreen() {
       <StatusBar barStyle="dark-content" backgroundColor="transparent" translucent />
       <View style={styles.header}>
         <Text style={styles.title}>Tempos — Pantallas</Text>
-        <Text style={styles.subtitle}>Toca cualquier pantalla para visualizarla</Text>
+        <Text style={styles.subtitle}>
+          {tablasBD.length > 0
+            ? `SQLite listo (${tablasBD.length} tablas creadas)`
+            : 'Toca cualquier pantalla para visualizarla'}
+        </Text>
+        {sesionActual?.usuario && (
+          <View style={styles.sessionBar}>
+            <View style={styles.sessionInfo}>
+              <Text style={styles.sessionName}>
+                Sesión: {sesionActual.usuario.nombre} {sesionActual.usuario.apellido}
+              </Text>
+              <Text style={styles.sessionMeta}>
+                {sesionActual.usuario.correo} · {sesionActual.usuario.saldo} créditos
+              </Text>
+            </View>
+            <TouchableOpacity
+              style={styles.logoutBtn}
+              onPress={() => setSesionActual(null)}
+            >
+              <Text style={styles.logoutText}>Salir</Text>
+            </TouchableOpacity>
+          </View>
+        )}
         <TextInput
           style={styles.searchInput}
           placeholder="Buscar por nombre o archivo..."
@@ -353,5 +387,39 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 13,
     fontWeight: '700',
+  },
+  sessionBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: '#E0F2FE',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    marginBottom: 10,
+  },
+  sessionInfo: {
+    flex: 1,
+    paddingRight: 8,
+  },
+  sessionName: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#0F172A',
+  },
+  sessionMeta: {
+    fontSize: 11.5,
+    color: '#0369A1',
+  },
+  logoutBtn: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  logoutText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#DC2626',
   },
 });

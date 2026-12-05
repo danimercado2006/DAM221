@@ -2,6 +2,7 @@
   "expo": {
     "name": "Tempos",
     "slug": "Tempos",
+    "scheme": "tempos",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -22,7 +23,8 @@
     },
     "plugins": [
       "expo-status-bar",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-router"
     ]
   }
 }

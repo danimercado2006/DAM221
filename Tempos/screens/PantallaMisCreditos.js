@@ -54,6 +54,7 @@ const MyCreditsScreen = ({
   onNavigateHome,
   onNavigateSearch,
   onNavigateProfile,
+  hideBottomNav = false,
 }) => {
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -156,39 +157,41 @@ const MyCreditsScreen = ({
       </ScrollView>
 
       {/* 6. BARRA DE NAVEGACIÓN INFERIOR */}
-      <View style={styles.bottomNav}>
-        <TouchableOpacity
-          style={styles.tabItem}
-          onPress={onNavigateHome}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.tabIcon}>🏠</Text>
-          <Text style={styles.tabLabel}>Inicio</Text>
-        </TouchableOpacity>
+      {!hideBottomNav && (
+        <View style={styles.bottomNav}>
+          <TouchableOpacity
+            style={styles.tabItem}
+            onPress={onNavigateHome}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.tabIcon}>🏠</Text>
+            <Text style={styles.tabLabel}>Inicio</Text>
+          </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.tabItem}
-          onPress={onNavigateSearch}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.tabIcon}>🔍</Text>
-          <Text style={styles.tabLabel}>Buscar</Text>
-        </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.tabItem}
+            onPress={onNavigateSearch}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.tabIcon}>🔍</Text>
+            <Text style={styles.tabLabel}>Buscar</Text>
+          </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem} activeOpacity={0.8}>
-          <Text style={[styles.tabIcon, styles.tabIconActive]}>🪙</Text>
-          <Text style={[styles.tabLabel, styles.tabLabelActive]}>Créditos</Text>
-        </TouchableOpacity>
+          <TouchableOpacity style={styles.tabItem} activeOpacity={0.8}>
+            <Text style={[styles.tabIcon, styles.tabIconActive]}>🪙</Text>
+            <Text style={[styles.tabLabel, styles.tabLabelActive]}>Créditos</Text>
+          </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.tabItem}
-          onPress={onNavigateProfile}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.tabIcon}>👤</Text>
-          <Text style={styles.tabLabel}>Perfil</Text>
-        </TouchableOpacity>
-      </View>
+          <TouchableOpacity
+            style={styles.tabItem}
+            onPress={onNavigateProfile}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.tabIcon}>👤</Text>
+            <Text style={styles.tabLabel}>Perfil</Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </SafeAreaView>
   );
 };

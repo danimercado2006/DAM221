@@ -27,6 +27,7 @@ const AdminUsuariosScreen = ({
   onNavigateTab,
   onNavigateAddUser,
   onNavigateProfile,
+  hideBottomNav = false,
 }) => {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -175,44 +176,46 @@ const AdminUsuariosScreen = ({
       </ScrollView>
 
       {/* 7. BARRA DE NAVEGACIÓN INFERIOR ADMIN (5 PESTAÑAS) */}
-      <View style={styles.bottomNav}>
-        <TouchableOpacity
-          style={styles.tabItem}
-          onPress={() => onNavigateTab && onNavigateTab('Dashboard')}
-        >
-          <Text style={styles.tabIcon}>🏠</Text>
-          <Text style={styles.tabLabel}>Dashboard</Text>
-        </TouchableOpacity>
+      {!hideBottomNav && (
+        <View style={styles.bottomNav}>
+          <TouchableOpacity
+            style={styles.tabItem}
+            onPress={() => onNavigateTab && onNavigateTab('Dashboard')}
+          >
+            <Text style={styles.tabIcon}>🏠</Text>
+            <Text style={styles.tabLabel}>Dashboard</Text>
+          </TouchableOpacity>
 
-        <TouchableOpacity style={styles.tabItem}>
-          <Text style={[styles.tabIcon, styles.tabIconActive]}>👥</Text>
-          <Text style={[styles.tabLabel, styles.tabLabelActive]}>Usuarios</Text>
-        </TouchableOpacity>
+          <TouchableOpacity style={styles.tabItem}>
+            <Text style={[styles.tabIcon, styles.tabIconActive]}>👥</Text>
+            <Text style={[styles.tabLabel, styles.tabLabelActive]}>Usuarios</Text>
+          </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.tabItem}
-          onPress={() => onNavigateTab && onNavigateTab('Servicios')}
-        >
-          <Text style={styles.tabIcon}>⊞</Text>
-          <Text style={styles.tabLabel}>Cat. y servicios</Text>
-        </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.tabItem}
+            onPress={() => onNavigateTab && onNavigateTab('Servicios')}
+          >
+            <Text style={styles.tabIcon}>⊞</Text>
+            <Text style={styles.tabLabel}>Cat. y servicios</Text>
+          </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.tabItem}
-          onPress={() => onNavigateTab && onNavigateTab('Intercambios')}
-        >
-          <Text style={styles.tabIcon}>⇄</Text>
-          <Text style={styles.tabLabel}>Intercambios</Text>
-        </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.tabItem}
+            onPress={() => onNavigateTab && onNavigateTab('Intercambios')}
+          >
+            <Text style={styles.tabIcon}>⇄</Text>
+            <Text style={styles.tabLabel}>Intercambios</Text>
+          </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.tabItem}
-          onPress={() => onNavigateTab && onNavigateTab('Reportes')}
-        >
-          <Text style={styles.tabIcon}>📊</Text>
-          <Text style={styles.tabLabel}>Reportes</Text>
-        </TouchableOpacity>
-      </View>
+          <TouchableOpacity
+            style={styles.tabItem}
+            onPress={() => onNavigateTab && onNavigateTab('Reportes')}
+          >
+            <Text style={styles.tabIcon}>📊</Text>
+            <Text style={styles.tabLabel}>Reportes</Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </SafeAreaView>
   );
 };

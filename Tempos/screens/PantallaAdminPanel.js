@@ -23,7 +23,7 @@ import {
   StatusBar,
 } from 'react-native';
 
-const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard' }) => {
+const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard', hideBottomNav = false }) => {
   // Datos de las barras de intercambios mensuales
   const monthlyData = [
     { month: 'Ene', value: 14, heightPct: '44%' },
@@ -217,52 +217,54 @@ const AdminDashboardScreen = ({ onTabPress, currentTab = 'Dashboard' }) => {
       </ScrollView>
 
       {/* 6. BARRA DE NAVEGACIÓN INFERIOR (5 Pestañas Administrador) */}
-      <View style={styles.bottomNav}>
-        {/* Pestaña: Dashboard */}
-        <TouchableOpacity
-          style={styles.tabItem}
-          onPress={() => onTabPress && onTabPress('Dashboard')}
-        >
-          <Text style={[styles.tabIcon, styles.tabIconActive]}>🏠</Text>
-          <Text style={[styles.tabLabel, styles.tabLabelActive]}>Dashboard</Text>
-        </TouchableOpacity>
+      {!hideBottomNav && (
+        <View style={styles.bottomNav}>
+          {/* Pestaña: Dashboard */}
+          <TouchableOpacity
+            style={styles.tabItem}
+            onPress={() => onTabPress && onTabPress('Dashboard')}
+          >
+            <Text style={[styles.tabIcon, styles.tabIconActive]}>🏠</Text>
+            <Text style={[styles.tabLabel, styles.tabLabelActive]}>Dashboard</Text>
+          </TouchableOpacity>
 
-        {/* Pestaña: Usuarios */}
-        <TouchableOpacity
-          style={styles.tabItem}
-          onPress={() => onTabPress && onTabPress('Usuarios')}
-        >
-          <Text style={styles.tabIcon}>👥</Text>
-          <Text style={styles.tabLabel}>Usuarios</Text>
-        </TouchableOpacity>
+          {/* Pestaña: Usuarios */}
+          <TouchableOpacity
+            style={styles.tabItem}
+            onPress={() => onTabPress && onTabPress('Usuarios')}
+          >
+            <Text style={styles.tabIcon}>👥</Text>
+            <Text style={styles.tabLabel}>Usuarios</Text>
+          </TouchableOpacity>
 
-        {/* Pestaña: Cat. y servicios */}
-        <TouchableOpacity
-          style={styles.tabItem}
-          onPress={() => onTabPress && onTabPress('Servicios')}
-        >
-          <Text style={styles.tabIcon}>⊞</Text>
-          <Text style={styles.tabLabel}>Cat. y servicios</Text>
-        </TouchableOpacity>
+          {/* Pestaña: Cat. y servicios */}
+          <TouchableOpacity
+            style={styles.tabItem}
+            onPress={() => onTabPress && onTabPress('Servicios')}
+          >
+            <Text style={styles.tabIcon}>⊞</Text>
+            <Text style={styles.tabLabel}>Cat. y servicios</Text>
+          </TouchableOpacity>
 
-        {/* Pestaña: Intercambios */}
-        <TouchableOpacity
-          style={styles.tabItem}
-          onPress={() => onTabPress && onTabPress('Intercambios')}
-        >
-          <Text style={styles.tabIcon}>⇄</Text>
-          <Text style={styles.tabLabel}>Intercambios</Text>
-        </TouchableOpacity>
+          {/* Pestaña: Intercambios */}
+          <TouchableOpacity
+            style={styles.tabItem}
+            onPress={() => onTabPress && onTabPress('Intercambios')}
+          >
+            <Text style={styles.tabIcon}>⇄</Text>
+            <Text style={styles.tabLabel}>Intercambios</Text>
+          </TouchableOpacity>
 
-        {/* Pestaña: Reportes */}
-        <TouchableOpacity
-          style={styles.tabItem}
-          onPress={() => onTabPress && onTabPress('Reportes')}
-        >
-          <Text style={styles.tabIcon}>📊</Text>
-          <Text style={styles.tabLabel}>Reportes</Text>
-        </TouchableOpacity>
-      </View>
+          {/* Pestaña: Reportes */}
+          <TouchableOpacity
+            style={styles.tabItem}
+            onPress={() => onTabPress && onTabPress('Reportes')}
+          >
+            <Text style={styles.tabIcon}>📊</Text>
+            <Text style={styles.tabLabel}>Reportes</Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </SafeAreaView>
   );
 };

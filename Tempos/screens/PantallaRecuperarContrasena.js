@@ -23,9 +23,31 @@ import {
   StatusBar,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { verificarCorreoRecuperacion } from '../services/usuariosService';
 
 const ForgotPasswordScreen = ({ onNavigateBack, onNavigateLogin, onSubmitEmail }) => {
   const [email, setEmail] = useState('');
+  const [errorMensaje, setErrorMensaje] = useState('');
+  const [exitoMensaje, setExitoMensaje] = useState('');
+
+  // Verifica que el correo exista en SQLite antes de mostrar confirmación
+  const manejarRecuperacion = async () => {
+    setErrorMensaje('');
+    setExitoMensaje('');
+
+    try {
+      const resultado = await verificarCorreoRecuperacion(email);
+      setExitoMensaje(
+        `Cuenta encontrada (${resultado.nombre}). Se enviaron las instrucciones a ${resultado.correo}.`
+      );
+
+      if (onSubmitEmail) {
+        onSubmitEmail(resultado.correo);
+      }
+    } catch (error) {
+      setErrorMensaje(error.message);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -108,10 +130,18 @@ const ForgotPasswordScreen = ({ onNavigateBack, onNavigateLogin, onSubmitEmail }
           </Text>
         </View>
 
+        {errorMensaje !== '' && (
+          <Text style={styles.errorText}>{errorMensaje}</Text>
+        )}
+
+        {exitoMensaje !== '' && (
+          <Text style={styles.successText}>{exitoMensaje}</Text>
+        )}
+
         {/* Botón con Degradado Exacto */}
         <TouchableOpacity
           style={styles.buttonShadow}
-          onPress={() => onSubmitEmail && onSubmitEmail(email)}
+          onPress={manejarRecuperacion}
           activeOpacity={0.85}
         >
           <LinearGradient
@@ -384,5 +414,19 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: '#94A3B8',
     textAlign: 'center',
+  },
+  errorText: {
+    color: '#DC2626',
+    fontSize: 13,
+    fontWeight: '600',
+    textAlign: 'center',
+    marginBottom: 10,
+  },
+  successText: {
+    color: '#059669',
+    fontSize: 13,
+    fontWeight: '600',
+    textAlign: 'center',
+    marginBottom: 10,
   },
 });

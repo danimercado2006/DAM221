@@ -29,12 +29,43 @@ import {
 // (incluido por defecto en Expo) o 'react-native-linear-gradient' en CLI.
 // Si no tienes expo-linear-gradient instalado, corre: npx expo install expo-linear-gradient
 import { LinearGradient } from 'expo-linear-gradient';
+import { iniciarSesion } from '../services/usuariosService';
 
 const LoginScreen = ({ onNavigateRegister, onNavigateForgot, onLoginSuccess }) => {
   // Estado para almacenar lo que el usuario escribe en los campos
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [errorMensaje, setErrorMensaje] = useState('');
+  const [exitoMensaje, setExitoMensaje] = useState('');
+  const [cargando, setCargando] = useState(false);
+
+  // Valida credenciales contra SQLite mediante usuariosService
+  const manejarInicioSesion = async () => {
+    if (cargando) {
+      return;
+    }
+
+    setErrorMensaje('');
+    setExitoMensaje('');
+    setCargando(true);
+
+    try {
+      const sesion = await iniciarSesion(email, password);
+      setExitoMensaje(`¡Bienvenido(a), ${sesion.usuario.nombre}!`);
+
+      setTimeout(() => {
+        setCargando(false);
+        if (onLoginSuccess) {
+          onLoginSuccess(sesion);
+        }
+      }, 1200);
+    } catch (error) {
+      console.error('Error al iniciar sesión:', error);
+      setErrorMensaje(error?.message || 'No se pudo iniciar sesión.');
+      setCargando(false);
+    }
+  };
 
   return (
     // SafeAreaView protege contra la barra de estado, notch y esquinas redondeadas
@@ -142,10 +173,23 @@ const LoginScreen = ({ onNavigateRegister, onNavigateForgot, onLoginSuccess }) =
           </TouchableOpacity>
         </View>
 
+        {errorMensaje !== '' && (
+          <View style={styles.errorBox}>
+            <Text style={styles.errorText}>{errorMensaje}</Text>
+          </View>
+        )}
+
+        {exitoMensaje !== '' && (
+          <View style={styles.successBox}>
+            <Text style={styles.successText}>{exitoMensaje}</Text>
+          </View>
+        )}
+
         {/* Botón Principal con Degradado Exacto de Figma (Azul a Naranja) */}
         <TouchableOpacity
           style={styles.buttonShadow}
-          onPress={() => onLoginSuccess && onLoginSuccess(email)}
+          onPress={manejarInicioSesion}
+          disabled={cargando}
           activeOpacity={0.85}
         >
           <LinearGradient
@@ -391,5 +435,35 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     color: '#0284C7',
+  },
+  errorBox: {
+    backgroundColor: '#FEF2F2',
+    borderWidth: 1,
+    borderColor: '#FECACA',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginBottom: 10,
+  },
+  errorText: {
+    color: '#DC2626',
+    fontSize: 13,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  successBox: {
+    backgroundColor: '#ECFDF5',
+    borderWidth: 1,
+    borderColor: '#A7F3D0',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginBottom: 10,
+  },
+  successText: {
+    color: '#059669',
+    fontSize: 13,
+    fontWeight: '700',
+    textAlign: 'center',
   },
 });
